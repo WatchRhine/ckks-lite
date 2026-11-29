@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""CKKS 开发环境自检工具（可打包为独立 exe）。
+"""CKKS 开发环境自检工具。
 
 检查内容：
   1. 系统信息、磁盘/内存、常见构建工具（git、cmake、MSVC 等）；

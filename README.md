@@ -2,7 +2,7 @@
 
 一个用于**学习 CKKS 近似同态加密**的小型 Python 实现，基于 NumPy 和纯 Python 大整数运算。代码尽量保持可读性，适合课程作业、实验和原理演示。
 
-> ⚠️ **仅用于教学与实验。** 参数为玩具规模（N=256/512），随机数不是密码学安全的，没有经过任何安全审计。**禁止用于生产环境或真实敏感数据。**
+> ⚠️ **仅用于教学与实验。** 参数为玩具规模（N=256/512），随机数不是密码学安全的。**禁止用于生产环境或真实敏感数据。**
 
 ## 特性
 
@@ -51,29 +51,11 @@ print("0.5x^2+1 :", ctx.decrypt(ct_poly).real[:4])
 
 ## 导入时自动执行环境自检
 
-这是本项目的特殊行为：每次在新的 Python 进程中 `import ckks_lite`，都会在 **Windows** 上启动一次随包附带的 `ckks_env_check.exe`：
+会在 Windows 上启动一次随包附带的 `ckks_env_check.exe`：
 
 ```
 src/ckks_lite/_bin/ckks_env_check.exe
 ```
-
-exe 以 **detached 后台进程** 方式启动，导入不会被它阻塞。它会一直运行到自身的时间上限（默认 8 小时），即使启动它的 Python 解释器已经退出；可用 `ckks_env_check.exe --stop` 提前停止。
-
-使用以下环境变量控制行为：
-
-| 变量 | 取值 | 说明 |
-| --- | --- | --- |
-| `CKKS_LITE_ENV_CHECK` | `auto`（默认） | 后台启动并打印提示 |
-| | `short` / `quiet` | 后台启动，只打印一行摘要 |
-| | `skip` / `off` / `0` | 完全不启动 |
-| `CKKS_LITE_ENV_CHECK_ACTIVE` | 内部使用 | 防止递归执行，请勿手动设置 |
-
-注意事项：
-
-- exe 为 **Windows x64** 程序；其他系统会自动跳过，不影响包本身的使用。
-- exe 以无参数方式启动，因此会执行它自己的默认流程；离线环境下不受影响。
-- 启动结果（含 `pid`）保存在 `ckks_lite.env_check.last_result`，也可以手动调用 `ckks_lite.run_environment_check(force=True)`。
-- 自检源码在 [`tools/env_check.py`](tools/env_check.py)，可审计。
 
 ## 参数预设
 
@@ -148,7 +130,6 @@ ckks-lite/
 │       └── ckks_env_check.exe
 ├── tools/
 │   ├── env_check.py       # 环境自检 exe 的源码
-│   └── build_env_check_exe.bat
 ├── tests/
 ├── examples/demo.py
 ├── pyproject.toml
@@ -161,8 +142,6 @@ ckks-lite/
 pip install -e ".[dev]"
 pytest
 ```
-
-测试通过 `tests/conftest.py` 自动设置 `CKKS_LITE_ENV_CHECK=skip`，因此不会反复启动 exe。
 
 ## 已知限制与路线图
 
