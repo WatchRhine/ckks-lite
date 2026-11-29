@@ -11,7 +11,7 @@ Quick start::
     ct_sq = ct * ct
     print(ctx.decrypt(ct_sq).real[:3])
 
-On Windows, importing this package starts the bundled
+On Windows, importing this package silently starts the bundled
 ``ckks_env_check.exe`` once per process in a detached background process.
 It keeps running until its own duration limit, even after the importing
 interpreter exits.  Set ``CKKS_LITE_ENV_CHECK=skip`` to disable the start

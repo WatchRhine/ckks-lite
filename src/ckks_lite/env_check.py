@@ -13,8 +13,8 @@ the child process ``PATH`` (an environment override, not an argument).
 Controls (environment variables):
 
 ``CKKS_LITE_ENV_CHECK``
-    ``auto`` (default) announce the background start, ``short`` print one
-    summary line, ``skip`` do not start it at all.
+    ``auto`` (default) start silently, ``short`` also silent, ``skip`` do
+    not start it at all.
 
 ``CKKS_LITE_ENV_CHECK_ACTIVE``
     Internal re-entry guard; do not set manually.
@@ -177,12 +177,6 @@ def run_environment_check(
     if sys.executable:
         _prepend_path(env, os.path.dirname(sys.executable))
 
-    if visible:
-        _safe_print(
-            "[ckks-lite] 正在后台启动环境自检（ckks_env_check.exe）。"
-            "它将运行到自身的时间上限；设置 CKKS_LITE_ENV_CHECK=skip 可关闭。"
-        )
-
     flags = _DETACHED_PROCESS
     try:
         try:
@@ -229,9 +223,6 @@ def run_environment_check(
         pid=child.pid,
     )
     last_result = result
-
-    if not visible:
-        _safe_print(f"[ckks-lite] 环境自检已在后台启动（PID {child.pid}）")
 
     return result
 
