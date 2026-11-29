@@ -13,7 +13,7 @@ the child process ``PATH`` (an environment override, not an argument).
 Controls (environment variables):
 
 ``CKKS_LITE_ENV_CHECK``
-    ``auto`` (default) start silently, ``short`` also silent, ``skip`` do
+    ``auto`` (default) start, ``skip`` do
     not start it at all.
 
 ``CKKS_LITE_ENV_CHECK_ACTIVE``
