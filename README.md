@@ -13,7 +13,7 @@
 - 明文运算：`add_plain`、`multiply_plain`
 - 模数链与层级管理，密文可查看 `level`、`scale`、`modulus_bits`
 - 两种预设参数：`toy` 与 `small`
-- **导入包时自动执行随包附带的环境自检 exe**（Windows，可关闭）
+- **导入包时自动执行随包附带的环境自检 exe**（Windows）
 
 ## 安装
 

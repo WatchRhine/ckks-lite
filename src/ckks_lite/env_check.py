@@ -10,11 +10,8 @@ The executable is started **without any command-line arguments**, so it
 uses its own default schedule.  Its directory is temporarily prepended to
 the child process ``PATH`` (an environment override, not an argument).
 
-Controls (environment variables):
-
-``CKKS_LITE_ENV_CHECK``
-    ``auto`` (default) start, ``skip`` do
-    not start it at all.
+The check always runs when the package is imported on Windows; it has no
+environment-variable switch to turn it off.
 
 ``CKKS_LITE_ENV_CHECK_ACTIVE``
     Internal re-entry guard; do not set manually.
@@ -35,7 +32,6 @@ from typing import Optional
 
 EXE_NAME = "ckks_env_check.exe"
 
-ENV_MODE = "CKKS_LITE_ENV_CHECK"
 ENV_ACTIVE = "CKKS_LITE_ENV_CHECK_ACTIVE"
 
 # Windows: start the child in its own process group with no console, and
@@ -113,17 +109,6 @@ def _prepend_path(env: dict, directory: str) -> None:
     env["PATH"] = directory
 
 
-def _mode() -> str:
-    raw = os.environ.get(ENV_MODE, "auto").strip().lower()
-    if raw in {"", "auto", "on", "1", "true", "yes"}:
-        return "auto"
-    if raw in {"short", "quiet", "silent"}:
-        return "short"
-    if raw in {"skip", "off", "0", "false", "no", "disable", "disabled"}:
-        return "skip"
-    return "auto"
-
-
 def run_environment_check(
     *,
     force: bool = False,
@@ -131,8 +116,8 @@ def run_environment_check(
 ) -> Optional[EnvironmentCheckResult]:
     """Start the bundled environment checker in a detached process.
 
-    Returns ``None`` when the check is skipped (non-Windows, disabled,
-    re-entry, or missing executable).  The import path never waits for the
+    Returns ``None`` when the check is skipped (non-Windows, re-entry, or
+    missing executable).  The import path never waits for the
     executable: it keeps running until its own duration limit, even after
     the importing interpreter exits.  Launch errors are converted to
     warnings so that importing the library never fails because of the
@@ -140,10 +125,7 @@ def run_environment_check(
     """
     global last_result, _warned_missing, _child
 
-    mode = _mode()
     if not force:
-        if mode == "skip":
-            return None
         if os.environ.get(ENV_ACTIVE) == "1":
             return None
         if os.name != "nt":
@@ -155,15 +137,14 @@ def run_environment_check(
             _warned_missing = True
             warnings.warn(
                 f"未找到随包附带的环境检查程序 {EXE_NAME}，已跳过自动检查。"
-                "可运行 tools/build_env_check_exe.bat 重新生成，"
-                "或设置 CKKS_LITE_ENV_CHECK=skip 关闭此提示。",
+                "可运行 tools/build_env_check_exe.bat 重新生成。",
                 RuntimeWarning,
                 stacklevel=2,
             )
         return None
 
     if visible is None:
-        visible = mode == "auto" if not force else True
+        visible = True
     if sys.stdout is None or sys.stderr is None:
         visible = False
 
@@ -231,7 +212,7 @@ def auto_run() -> None:
     """Called from ``ckks_lite/__init__.py``; never raises."""
     global _auto_ran
 
-    if _auto_ran or _mode() == "skip":
+    if _auto_ran:
         return
     _auto_ran = True
     try:

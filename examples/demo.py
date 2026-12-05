@@ -5,7 +5,7 @@ Run with::
     python examples/demo.py
 
 Importing ``ckks_lite`` also runs the bundled environment checker on
-Windows; set ``CKKS_LITE_ENV_CHECK=skip`` to silence it.
+Windows.
 """
 
 import numpy as np

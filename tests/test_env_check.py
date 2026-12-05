@@ -7,9 +7,8 @@ from ckks_lite import env_check
 from ckks_lite.env_check import EnvironmentCheckResult
 
 
-def test_skip_mode_returns_none(monkeypatch):
-    monkeypatch.setenv("CKKS_LITE_ENV_CHECK", "skip")
-    monkeypatch.delenv("CKKS_LITE_ENV_CHECK_ACTIVE", raising=False)
+def test_active_guard_returns_none(monkeypatch):
+    monkeypatch.setenv("CKKS_LITE_ENV_CHECK_ACTIVE", "1")
     assert env_check.run_environment_check() is None
 
 
